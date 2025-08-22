@@ -1,13 +1,38 @@
-//
-//  Carro.hpp
-//  Exm1p3_salvadorMacias
-//
-//  Created by salvador macias on 22/08/2025.
-//
+#include <iostream>
+#include <string>
 
-#ifndef Carro_hpp
-#define Carro_hpp
 
-#include <stdio.h>
+using namespace std;
 
-#endif /* Carro_hpp */
+class Carro{
+    string tipo;
+    string color;
+    float saldo;
+    bool pagado;
+    int posicion ;
+    
+public:
+    
+    Carro(string t, string c, float s);
+    
+    void pagar();
+    void representacion();
+    void ingresarCarro();
+    void retirarCarro();
+    
+    
+    
+    string getTipo();
+    string getColor();
+    int getSaldo();
+    int getPosicion();
+
+ 
+    
+
+    void setTipo(string t);
+    void setColor(string c);
+    void setSaldo(float s);
+    
+    
+};

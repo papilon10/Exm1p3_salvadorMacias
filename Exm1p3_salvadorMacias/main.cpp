@@ -8,6 +8,14 @@
 #include <iostream>
 using namespace std;
 
+void triangulo_dePascal(){
+    
+}
+
+void estacionamiento(){
+    
+}
+
 void menu(){
     int opc_menu;
     bool salida_menu=false;
@@ -21,12 +29,14 @@ void menu(){
             case 1:
                 {
                     cout<<"a"<<endl;
+                    triangulo_dePascal();
                     
                 }
                 break;
             case 2:
                 {
                     cout<<"b"<<endl;
+                    estacionamiento();
                 }
                 break;
             case 3:
