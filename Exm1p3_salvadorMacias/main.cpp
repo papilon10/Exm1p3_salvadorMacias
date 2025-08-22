@@ -9,6 +9,7 @@
 #include <iostream>
 #include <vector>
 #include <iomanip>
+#include "cstdlib"
 
 
 using namespace std;
@@ -40,29 +41,33 @@ void liberarMemoria(int** triangulo, int tamanio){
 }
 
 void triangulo_dePascal(){
-  
+    
     
 }
 
 void estacionamiento(){
     int tamano;
+    int filas;
+    int columnas;
     cout<<"ingrese el tamano del estacionamiento (mayor a 3): "<<endl;
     cin>>tamano;
+    columnas=tamano;
+    filas=tamano;
+    
     vector<vector<int>> matriz(tamano, vector<int>(tamano));
     if (tamano>3) {
         
-
         for (int i = 0; i < tamano; i++) {
             for (int j = 0; j < tamano; j++) {
                 matriz[i][j] = (i + 1) * (j + 1);
             }
         }
-
+        
         cout<<"---estacionamiento---"<<endl;
-        for (int i = 0; i < tamano; i++) {
-            for (int j = 0; j < tamano; j++) {
+        for (int i = 0; i < filas; i++) {
+            for (int j = 0; j < columnas; j++) {
                 cout << "[" << "" << "]";
-                     //<< setw(1) << matriz[i][j] << "\t";
+                //<< setw(1) << matriz[i][j] << "\t";
             }
             cout << endl;
         }
@@ -113,17 +118,23 @@ void estacionamiento(){
                     int pos;
                     cout<< "seleccione el numero del carro para ingresar: ";
                     cin >>pos;
-                    for (int i = 0; i < tamano; i++) {
-                        for (int j = 0; j < tamano; j++) {
+                    for (int i = 0; i < filas; i++) {
+                        for (int j = 0; j < columnas; j++) {
                             matriz[i][j] = (i + 1) * (j + 1);
                         }
                     }
-
+                    
                     cout<<"---estacionamiento---"<<endl;
-                    for (int i = 0; i < tamano; i++) {
-                        for (int j = 0; j < tamano; j++) {
-                            cout << "[" << carros[pos].getTipo() << "]";
-                                 //<< setw(1) << matriz[i][j] << "\t";
+                    for (int i = 0; i < filas; i++) {
+                        for (int j = 0; j < columnas; j++) {
+                            
+                            if (j!=0&&i!=0) {
+                                cout << "[" << "" << "]";
+                            }else{
+                                cout << "[" << carros[pos].getTipo() << "]";
+                            }
+                            //cout << "[" << carros[pos].getTipo() << "]";
+                            //<< setw(1) << matriz[i][j] << "\t";
                         }
                         cout << endl;
                     }
@@ -134,8 +145,42 @@ void estacionamiento(){
                 break;
             case 3:
             {
-                cout<<"pollo xd"<<endl;
+                if (carros.empty()) {
+                    cout<<"no hay carros para sacar del estacionamiento"<<endl<<endl;
+                }else{
+                    string resp;
+                    cout<<"ingrese fila del carro a sacar:"<<endl;
+                    cin>>filas;
+                    cout<<"ingrese columna del carro a sacar:"<<endl;
+                    cin>>columnas;
+                    cout<<"carro encontrado: "<<carros.at(carros.size()-1).getTipo()
+                    <<" "<<carros.at(carros.size()-1).getColor()<<" "
+                    <<carros.at(carros.size()-1).getSaldo()<<endl;
+                    cout<<"el carro debe de pagar antes de salir: "<<endl;
+                    cout<<"desea pagar ahora (s\n)?"<<endl;
+                    cin>>resp;
+                    if (resp.find("s")&&carros.at(carros.size()-1).getSaldo()>0) {
+                        cout<<"pago realizado con exito"<<endl;
+                        cout<<"carro retirado del estacionamiento"<<endl<<endl;
+                        cout<<"---estacionamiento---"<<endl;
+                        for (int i = 0; i < filas; i++) {
+                            for (int j = 0; j < columnas; j++) {
+                                cout << "[" << "" << "]";
+                                
+                            }
+                            cout << endl;
+                        }
+                        
+                    }else{
+                        cout<<"el carro debe realizar el pago"<<endl;
+                    }
+                    
+                    
+                }
+                
+                
             }
+                
                 break;
             case 4:
             {
@@ -186,17 +231,17 @@ void menu(){
                 cin>>tamano;
                 if (tamano>=3&&tamano<6) {
                     vector<vector<int>> matriz(tamano, vector<int>(tamano));
-
+                    
                     for (int i = 0; i < tamano; i++) {
                         for (int j = 0; j < tamano; j++) {
                             matriz[i][j] = (i + 1) * (j + 1);
                         }
                     }
-
+                    
                     for (int i = 0; i < tamano; i++) {
                         for (int j = 0; j < tamano; j++) {
                             cout << "[" << "" << "]";
-                                 //<< setw(1) << matriz[i][j] << "\t";
+                            //<< setw(1) << matriz[i][j] << "\t";
                         }
                         cout << endl;
                     }
@@ -205,9 +250,9 @@ void menu(){
                 }
                 
                 
-               
+                
                 triangulo_dePascal();
-        
+                
                 
             }
                 break;
