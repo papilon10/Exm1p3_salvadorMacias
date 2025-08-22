@@ -14,13 +14,7 @@ class Carro{
 public:
     
     Carro(string t, string c, float s);
-    
-    void pagar();
-    void representacion();
-    void ingresarCarro();
-    void retirarCarro();
-    
-    
+ 
     
     string getTipo();
     string getColor();
@@ -29,10 +23,14 @@ public:
 
  
     
-
+    void pagar();
+    void representacion();
+    void ingresarCarro();
+    void retirarCarro();
     void setTipo(string t);
     void setColor(string c);
     void setSaldo(float s);
+
     
     
 };

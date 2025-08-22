@@ -5,14 +5,167 @@
 //  Created by salvador macias on 22/08/2025.
 //
 
+#include "Carro.h"
 #include <iostream>
+#include <vector>
+#include <iomanip>
+
+
 using namespace std;
 
+vector<Carro>carros;
+
+
+
+void reservarEspacioDelTriangulo(int tamano){
+    cout<<"ingrese el numero de filas del tamano del triangulo de pascal: "<<endl;
+    cin>>tamano;
+    if (tamano>=3&&tamano<6) {
+        
+    }else{
+        cout<<"el numero de filas ingresado es invalido"<<endl;
+    }
+}
+
+void generarTrianguloPascal(int tamano) {
+    
+}
+
+void imprimirTrianguloPascal(int** triangulo, int tamanio) {
+    
+}
+
+void liberarMemoria(int** triangulo, int tamanio){
+    
+}
+
 void triangulo_dePascal(){
+  
     
 }
 
 void estacionamiento(){
+    int tamano;
+    cout<<"ingrese el tamano del estacionamiento (mayor a 3): "<<endl;
+    cin>>tamano;
+    vector<vector<int>> matriz(tamano, vector<int>(tamano));
+    if (tamano>3) {
+        
+
+        for (int i = 0; i < tamano; i++) {
+            for (int j = 0; j < tamano; j++) {
+                matriz[i][j] = (i + 1) * (j + 1);
+            }
+        }
+
+        cout<<"---estacionamiento---"<<endl;
+        for (int i = 0; i < tamano; i++) {
+            for (int j = 0; j < tamano; j++) {
+                cout << "[" << "" << "]";
+                     //<< setw(1) << matriz[i][j] << "\t";
+            }
+            cout << endl;
+        }
+    }else{
+        cout<<"el tamano ingresado es invalido "<<endl<<endl;
+    }
+    int opc_menuEstacionamiento;
+    bool salidaEstacionamiento =false;
+    do {
+        cout<<"---opciones---"<<endl;
+        cout<<"1.nuevo carro"<<endl;
+        cout<<"2.ingresar carro al estacionamiento"<<endl;
+        cout<<"3.sacar carro del estacionamiento "<<endl;
+        cout<<"4.ver carros creados sin ingresar"<<endl;
+        cout<<"5.salir"<<endl;
+        cout<<"---opciones--"<<endl;
+        cin>>opc_menuEstacionamiento;
+        switch (opc_menuEstacionamiento) {
+            case 1:
+            {
+                string tipo;
+                string color;
+                float saldo;
+                cout<<"Ingrese tipo de carro: "<<endl;
+                cin >> tipo;
+                cout<<"Ingrese color del carro: "<<endl;
+                cin >> color;
+                cout<<"Ingrese saldo del carro: "<<endl;
+                cin>> saldo;
+                
+                carros.push_back(Carro(tipo, color, saldo));
+                cout<<"carro creado y listo para ingresar"<<endl;
+                
+            }
+                break;
+                
+            case 2:
+            {
+                if (carros.empty()) {
+                    cout<<"no hay carros creados sin ingresar"<<endl;
+                }else{
+                    cout<<"--carros creados sin ingresar--"<<endl;
+                    for (int i=0; i<carros.size(); i++) {
+                        cout<<i<<" )"<< "tipo de carro: "<<carros[i].getTipo()<<
+                        endl<<"color del carro:"<<carros[i].getColor()<<endl
+                        <<"saldo del carro: "<<carros[i].getSaldo()<<endl<<endl;
+                    }
+                    int pos;
+                    cout<< "seleccione el numero del carro para ingresar: ";
+                    cin >>pos;
+                    for (int i = 0; i < tamano; i++) {
+                        for (int j = 0; j < tamano; j++) {
+                            matriz[i][j] = (i + 1) * (j + 1);
+                        }
+                    }
+
+                    cout<<"---estacionamiento---"<<endl;
+                    for (int i = 0; i < tamano; i++) {
+                        for (int j = 0; j < tamano; j++) {
+                            cout << "[" << carros[pos].getTipo() << "]";
+                                 //<< setw(1) << matriz[i][j] << "\t";
+                        }
+                        cout << endl;
+                    }
+                    
+                }
+                
+            }
+                break;
+            case 3:
+            {
+                cout<<"pollo xd"<<endl;
+            }
+                break;
+            case 4:
+            {
+                if (carros.empty()) {
+                    cout<<"no hay carros creados sin ingresar"<<endl;
+                }else{
+                    cout<<"--carros creados sin ingresar--"<<endl;
+                    for (int i=0; i<carros.size(); i++) {
+                        cout<<i<<" )"<< "tipo de carro: "<<carros[i].getTipo()<<
+                        endl<<"color del carro:"<<carros[i].getColor()<<endl
+                        <<"saldo del carro: "<<carros[i].getSaldo()<<endl<<endl;
+                    }
+                }
+                
+                
+            }
+                break;
+            case 5:
+            {
+                cout<<"regresando al menu principal"<<endl;
+                salidaEstacionamiento=true;
+                
+            }
+                break;
+            default:
+                cout<<"opcion ingresada es invalida"<<endl;
+                break;
+        }
+        
+    } while (salidaEstacionamiento!=true);
     
 }
 
@@ -27,23 +180,48 @@ void menu(){
         cin>> opc_menu;
         switch (opc_menu) {
             case 1:
-                {
-                    cout<<"a"<<endl;
-                    triangulo_dePascal();
-                    
+            {
+                int tamano;
+                cout<<"ingrese tamano: "<<endl;
+                cin>>tamano;
+                if (tamano>=3&&tamano<6) {
+                    vector<vector<int>> matriz(tamano, vector<int>(tamano));
+
+                    for (int i = 0; i < tamano; i++) {
+                        for (int j = 0; j < tamano; j++) {
+                            matriz[i][j] = (i + 1) * (j + 1);
+                        }
+                    }
+
+                    for (int i = 0; i < tamano; i++) {
+                        for (int j = 0; j < tamano; j++) {
+                            cout << "[" << "" << "]";
+                                 //<< setw(1) << matriz[i][j] << "\t";
+                        }
+                        cout << endl;
+                    }
+                }else{
+                    cout<<"el tamano ingresado es invalido "<<endl<<endl;
                 }
+                
+                
+               
+                triangulo_dePascal();
+        
+                
+            }
                 break;
             case 2:
-                {
-                    cout<<"b"<<endl;
-                    estacionamiento();
-                }
+            {
+                estacionamiento();
+                
+            }
                 break;
             case 3:
-                {
-                    cout<<"abandonando el programa"<<endl;
-                    salida_menu=true;
-                }
+            {
+                cout<<"abandonando el programa"<<endl;
+                salida_menu=true;
+            }
                 break;
                 
             default:

@@ -7,9 +7,9 @@
 
 #include "Carro.h"
 #include <iostream>
-#include <vector>
+ 
 
-vector<Carro>carros;
+
 
 Carro::Carro(string t, string c, float s) {
     tipo = t;
@@ -44,4 +44,19 @@ void Carro::setColor(string c){
 void Carro::setSaldo(float s){
     saldo=s;
 }
-    
+
+void Carro::pagar(){
+    cout<<"hola xd"<<endl;
+}
+
+void Carro::representacion(){
+    cout<<"hola xd"<<endl;
+}
+
+void Carro::ingresarCarro(){
+    cout<<"hola xd"<<endl;
+}
+
+void Carro::retirarCarro(){
+    cout<<"hola xdx"<<endl;
+}
