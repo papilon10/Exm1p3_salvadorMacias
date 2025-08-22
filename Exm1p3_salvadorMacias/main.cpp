@@ -19,17 +19,18 @@ vector<Carro>carros;
 
 
 void reservarEspacioDelTriangulo(int tamano){
-    cout<<"ingrese el numero de filas del tamano del triangulo de pascal: "<<endl;
-    cin>>tamano;
-    if (tamano>=3&&tamano<6) {
-        
-    }else{
-        cout<<"el numero de filas ingresado es invalido"<<endl;
+    int** triangulo = new int*[tamano];
+    for (int i = 0; i < tamano; i++) {
+        triangulo[i] = new int[i + 1];
     }
-}
-
-void generarTrianguloPascal(int tamano) {
     
+}
+void generarTrianguloPascal(int tamano) {
+    int** triangulo = new int*[tamano];
+    for (int i = 0; i < tamano; i++) {
+        triangulo[i][0] = triangulo[i][i]!= 1;
+       
+    }
 }
 
 void imprimirTrianguloPascal(int** triangulo, int tamanio) {
@@ -41,8 +42,8 @@ void liberarMemoria(int** triangulo, int tamanio){
 }
 
 void triangulo_dePascal(){
-    
-    
+   // reservarEspacioDelTriangulo(int tamano);
+    //generarTrianguloPascal(int tamano);
 }
 
 void estacionamiento(){
@@ -67,7 +68,6 @@ void estacionamiento(){
         for (int i = 0; i < filas; i++) {
             for (int j = 0; j < columnas; j++) {
                 cout << "[" << "" << "]";
-                //<< setw(1) << matriz[i][j] << "\t";
             }
             cout << endl;
         }
@@ -134,7 +134,7 @@ void estacionamiento(){
                                 cout << "[" << carros[pos].getTipo() << "]";
                             }
                             //cout << "[" << carros[pos].getTipo() << "]";
-                            //<< setw(1) << matriz[i][j] << "\t";
+                            
                         }
                         cout << endl;
                     }
@@ -241,7 +241,6 @@ void menu(){
                     for (int i = 0; i < tamano; i++) {
                         for (int j = 0; j < tamano; j++) {
                             cout << "[" << "" << "]";
-                            //<< setw(1) << matriz[i][j] << "\t";
                         }
                         cout << endl;
                     }
@@ -249,9 +248,9 @@ void menu(){
                     cout<<"el tamano ingresado es invalido "<<endl<<endl;
                 }
                 
+               // triangulo_dePascal();
+                //generarTrianguloPascal( tamano);
                 
-                
-                triangulo_dePascal();
                 
                 
             }

@@ -30,7 +30,6 @@ int Carro::getSaldo(){
     return saldo;
 }
 
-// Setters
 
 
 void Carro::setTipo(string t){

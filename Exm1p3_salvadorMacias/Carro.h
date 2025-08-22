@@ -21,7 +21,7 @@ public:
     int getSaldo();
     int getPosicion();
 
- 
+    //~Carro();
     
     void pagar();
     void representacion();
